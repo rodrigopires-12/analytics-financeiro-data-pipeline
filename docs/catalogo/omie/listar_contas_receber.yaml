@@ -1,0 +1,46 @@
+# Catálogo: ListarContasReceber → staging omie_contas_receber
+# Atualize campos conforme o contrato real da API e o processamento em
+# src/omie/transform/accounts_receivable.py
+
+fonte:
+  sistema: Omie
+  endpoint: financas/contareceber/
+  call: ListarContasReceber
+  chave_lista_resposta: conta_receber_cadastro
+  paginacao:
+    estilo: pagina
+    registros_por_pagina: 1000
+    parametros_fixos:
+      apenas_importado_api: "N"
+
+destino:
+  tabela: omie_contas_receber
+  carga: replace
+  colunas_empresa:
+    - empresa_codigo   # id configurado em src/omie/config.py (ex.: pa, 12)
+    - empresa_nome
+
+granularidade:
+  descricao: >
+    Após explode de distribution (rateio por departamento), uma linha pode
+    representar fração do título por departamento; ajustar na camada semântica
+    se o grão oficial for título ou parcela.
+
+transformacoes:
+  - expand_nested_columns
+  - process_accounts_receivable  # distribuicao|distribution → department_* ; vl_linha (rateio)
+  - convert_lists_and_dicts_to_json
+  - drop_duplicates
+
+staging_colunas_derivadas:
+  - vl_linha  # valor na linha após rateio (ou valor_documento se sem distribuição)
+  - department_code
+  - department_percentage
+
+campos:
+  # Preencha com mapeamento Omie → coluna DW após normalização (exemplo):
+  # - { omie: cCodTitulo, dw: codigo_titulo, tipo: string, regra: "" }
+
+notas:
+  conciliacao: ""
+  dono_dado: ""

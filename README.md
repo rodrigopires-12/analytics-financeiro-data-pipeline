@@ -22,3 +22,9 @@ Ou, com `PYTHONPATH=src`, use `from omie.sync import OmieClient`.
 Catálogo da fonte (contas a receber): [docs/catalogo/omie/listar_contas_receber.yaml](docs/catalogo/omie/listar_contas_receber.yaml).
 
 Views para Metabase (Postgres): [sql/README.md](sql/README.md). Aplicar com `python scripts/apply_views.py` (não exige `psql` no host).
+
+## Metabase (Docker)
+
+Subir a UI OSS + Postgres de metadados: [deploy/metabase/README.md](deploy/metabase/README.md).
+
+SQL pronto para colar como perguntas (Native query): [docs/metabase/perguntas_exemplo.sql](docs/metabase/perguntas_exemplo.sql).

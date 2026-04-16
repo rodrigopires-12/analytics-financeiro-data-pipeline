@@ -1,6 +1,7 @@
 TODO.md
 
 .env
+deploy/metabase/.env
 __pycache__/
 *.py[cod]
 .venv/

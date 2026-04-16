@@ -27,9 +27,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Sincroniza dados Omie → banco.")
     parser.add_argument(
         "--mode",
-        choices=("full", "partial"),
+        choices=("full", "partial", "faturamento_teste"),
         default="full",
-        help="'full': CR, CP, clientes, departamentos, NFSe. 'partial': só departamentos.",
+        help="'full': CR, CP, clientes, departamentos, NFSe. 'partial': só departamentos. "
+        "'faturamento_teste': NFSe puras (sem cExibirDepartamentos) → omie_faturamento_teste.",
     )
     args = parser.parse_args()
 
